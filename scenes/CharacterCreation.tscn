@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dyvsaxumakna2"]
+
+[node name="CharacterCreation" type="Node2D"]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_right = 525.0
+offset_bottom = 1028.0
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Criar Personagem"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Nome:"
+
+[node name="NomeInput" type="LineEdit" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Classe:"
+
+[node name="ClasseOption" type="OptionButton" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Raça:"
+
+[node name="RacaOption" type="OptionButton" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+text = "Origem:"
+
+[node name="OrigemOption" type="OptionButton" parent="VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer5"]
+layout_mode = 2
+text = "Deus:"
+
+[node name="DeusOption" type="OptionButton" parent="VBoxContainer/HBoxContainer5"]
+layout_mode = 2
+
+[node name="RollRandomCheckbox" type="CheckBox" parent="VBoxContainer"]
+layout_mode = 2
+text = "Gerar atributos com rolagem"
+
+[node name="GerarBtn" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Gerar Ficha"
