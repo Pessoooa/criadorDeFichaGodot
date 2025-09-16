@@ -1,8 +1,14 @@
-[gd_scene format=3 uid="uid://dyvsaxumakna2"]
+[gd_scene load_steps=2 format=3 uid="uid://dyvsaxumakna2"]
 
-[node name="CharacterCreation" type="Node2D"]
+[ext_resource type="Script" uid="uid://j8pqchm5fjbg" path="res://scripts/CharacterCreation.gd" id="1_r13d2"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_r13d2")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
 offset_right = 525.0
 offset_bottom = 1028.0
 

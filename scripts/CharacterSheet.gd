@@ -13,7 +13,7 @@ func _ready():
 
 func _export_fill():
 	var p = GlobalState.current_character
-	if not p or p.empty():
+	if not p or p.is_empty():
 		NameLabel.text = "Nenhum personagem"
 		return
 	NameLabel.text = "Ficha — %s" % p.get("nome","(sem nome)")
@@ -39,26 +39,36 @@ func _on_back_pressed():
 
 func _on_export_pressed():
 	var p = GlobalState.current_character
-	if not p or p.empty():
+	if not p or p.is_empty():
 		print("Sem personagem para exportar.")
 		return
 
-	var html_path = _export_to_html(p)
-	var pdf_path = "user://ficha_%s.pdf" % p["nome"].replace(" ", "_")
+	var home_dir = OS.get_environment("HOME")
+	var html_path = "%s/ficha_%s.html" % [home_dir, p["nome"].replace(" ", "_")]
+	var pdf_path  = "%s/ficha_%s.pdf"  % [home_dir, p["nome"].replace(" ", "_")]
 
-	# tenta converter com wkhtmltopdf
+	
+	_export_to_html(p, html_path)
+
+	
 	var args = [html_path, pdf_path]
 	var output: Array = []
-	var exit_code: int = OS.execute("wkhtmltopdf", args, output, true)
+	var exit_code: int = OS.execute("/usr/bin/wkhtmltopdf", args, output, true)
 
 	if exit_code == 0:
 		_show_popup("PDF gerado: %s" % pdf_path)
+		OS.shell_open(pdf_path) 
 	else:
-		_show_popup("HTML salvo em: %s\nConversão automática falhou. Abra o HTML no navegador e use 'Imprimir → Salvar como PDF' ou instale wkhtmltopdf.\nSaída do comando:\n%s" % [html_path, "\n".join(output)])
+		var msg = "HTML salvo em: %s\nConversão automática falhou.\nSaída do comando:\n%s" % [html_path, "\n".join(output)]
+		print(msg)
+		_show_popup(msg)
 
-func _export_to_html(p: Dictionary) -> String:
-	var html_path = "user://ficha_%s.html" % p["nome"].replace(" ", "_")
-	var f = FileAccess.open(html_path, FileAccess.WRITE)
+func _export_to_html(p: Dictionary, path: String = "") -> String:
+	# Se não passar caminho, usa user:// por padrão
+	if path == "":
+		path = "user://ficha_%s.html" % p["nome"].replace(" ", "_")
+
+	var f = FileAccess.open(path, FileAccess.WRITE)
 	
 	var html = "<!doctype html><html><head><meta charset='utf-8'><title>Ficha %s</title>" % p["nome"]
 	html += "<style>body{font-family: Arial, sans-serif; margin:20px;} h1{font-size:24px;} ul{list-style:none;padding:0;} li{margin:6px 0;}</style></head><body>"
@@ -71,14 +81,15 @@ func _export_to_html(p: Dictionary) -> String:
 
 	f.store_string(html)
 	f.close()
-	return html_path
+	return path
+
 
 func _show_popup(text: String):
 	# simples Label temporário no topo — você pode criar uma Popup real na cena
 	print(text)
 	
 	var dlg = ConfirmationDialog.new()
-	dlg.get_ok().text = "OK"
+	dlg.get_ok_button().text = "OK"
 	dlg.dialog_text = text
 	add_child(dlg)
 	dlg.popup_centered()

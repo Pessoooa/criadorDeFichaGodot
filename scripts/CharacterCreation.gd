@@ -1,14 +1,14 @@
 # res://scripts/CharacterCreation.gd
 extends Node
 
-@onready var NomeInput = $VBoxContainer/HBoxContainer/LineEdit  # ajuste caminho para seu layout
-# Ajuste caminhos se seu layout tem HBoxContainers separados:
-@onready var ClasseOption = $VBoxContainer/ClasseOption
-@onready var RacaOption = $VBoxContainer/RacaOption
-@onready var OrigemOption = $VBoxContainer/OrigemOption
-@onready var DeusOption = $VBoxContainer/DeusOption
+@onready var NomeInput = $VBoxContainer/HBoxContainer/NomeInput
+@onready var ClasseOption = $VBoxContainer/HBoxContainer2/ClasseOption
+@onready var RacaOption = $VBoxContainer/HBoxContainer3/RacaOption
+@onready var OrigemOption = $VBoxContainer/HBoxContainer4/OrigemOption
+@onready var DeusOption = $VBoxContainer/HBoxContainer5/DeusOption
 @onready var RollCheckbox = $VBoxContainer/RollRandomCheckbox
 @onready var GerarBtn = $VBoxContainer/GerarBtn
+
 
 var DATA = preload("res://scripts/game_data.gd")
 
@@ -36,7 +36,7 @@ func _populate_options():
 
 func _on_gerar_pressed():
 	var personagem := {}
-	personagem["nome"]   = NomeInput.text.strip()
+	personagem["nome"]   = NomeInput.text.strip_edges()
 	# Pegar texto selecionado no OptionButton — método get_selected_id() funciona em Godot 4
 	var id = ClasseOption.get_selected_id()
 	personagem["classe"] = ClasseOption.get_item_text(id) if id >= 0 else ""
@@ -48,7 +48,8 @@ func _on_gerar_pressed():
 	personagem["deus"]   = DeusOption.get_item_text(id) if id >= 0 else ""
 	
 	# Calcular atributos (base + modificadores). Se checkbox marcado, usa rolagem "3d6" simplificada
-	personagem["atributos"] = calcular_atributos(personagem, RollCheckbox.pressed)
+	personagem["atributos"] = calcular_atributos(personagem, RollCheckbox.button_pressed)
+
 	
 	# Guarda no singleton e muda de cena
 	GlobalState.current_character = personagem
